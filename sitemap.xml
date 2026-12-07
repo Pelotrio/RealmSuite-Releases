@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://pelotrio.github.io/RealmSuite-Releases/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/realmboard.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/realmforge.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/realmqueue.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/realmaudio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/realmboost.jpg</image:loc></image:image>
+  </url>
+</urlset>

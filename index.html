@@ -3,8 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RealmSuite: mods for Paladins</title>
-  <meta name="description" content="RealmSuite is a launcher and a set of mods for Paladins: a faster start and more frames, a scoreboard that shows more, skins and colors only you see, queueing from the Shooting Range, sound packs.">
+  <title>RealmSuite: Paladins mods, skins, scoreboard and more FPS</title>
+  <meta name="description" content="Free Paladins mods in one launcher: a scoreboard that shows more, skins and colors only you see, queueing from the Shooting Range, sound packs, more FPS.">
+  <link rel="canonical" href="https://pelotrio.github.io/RealmSuite-Releases/">
+  <meta name="robots" content="max-image-preview:large">
+  <!-- How the link looks when it is shared (Discord, Reddit, Steam, X). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RealmSuite">
+  <meta property="og:url" content="https://pelotrio.github.io/RealmSuite-Releases/">
+  <meta property="og:title" content="RealmSuite: mods for Paladins">
+  <meta property="og:description" content="Free Paladins mods in one launcher: a scoreboard that shows more, skins and colors only you see, queueing from the Shooting Range, sound packs, more FPS.">
+  <meta property="og:image" content="https://pelotrio.github.io/RealmSuite-Releases/media/hero.jpg">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="1125">
+  <meta property="og:image:alt" content="RealmBoard's scoreboard in a match. The player names are invented.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- For search engines: what the page offers. A data block, which the CSP's script-src does not govern. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "RealmSuite",
+        "url": "https://pelotrio.github.io/RealmSuite-Releases/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "RealmSuite",
+        "description": "A launcher and a set of mods for Paladins: a faster start and more frames, a scoreboard that shows more, skins and colors only you see, queueing from the Shooting Range, sound packs.",
+        "url": "https://pelotrio.github.io/RealmSuite-Releases/",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Game mod",
+        "operatingSystem": "Windows",
+        "downloadUrl": "https://github.com/Pelotrio/RealmSuite-Releases/releases/latest/download/RealmSuite-Setup.exe",
+        "image": "https://pelotrio.github.io/RealmSuite-Releases/media/hero.jpg",
+        "screenshot": ["https://pelotrio.github.io/RealmSuite-Releases/media/realmboard.jpg", "https://pelotrio.github.io/RealmSuite-Releases/media/realmforge.jpg", "https://pelotrio.github.io/RealmSuite-Releases/media/realmqueue.jpg", "https://pelotrio.github.io/RealmSuite-Releases/media/realmaudio.jpg", "https://pelotrio.github.io/RealmSuite-Releases/media/realmboost.jpg"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    ]
+  }
+  </script>
   <meta name="theme-color" content="#101214">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <!-- The GitHub repository the page points at (Pelotrio/RealmSuite-Releases): this tag and the links below name it;
@@ -56,7 +96,7 @@
 
     <header class="hero">
       <h1>RealmSuite</h1>
-      <p class="hero__line">Mods for Paladins, and a faster game, in one launcher.</p>
+      <p class="hero__line">Free mods for Paladins, and a faster game, in one launcher.</p>
 
       <div class="hero__actions">
         <!-- Download starts the download: every release carries its installer under this one name, so the address of
@@ -67,24 +107,14 @@
         <span class="hero__meta" data-version>For Windows</span>
       </div>
 
-      <!-- MEDIA (owner): the strong visual above the fold: the RealmBoard scoreboard as hero.jpg or hero.png in site/media/
-           (a 16:9 picture), or a loop. Today a capture of a real match with the ten player names painted over by invented
-           ones; the caption under the figure (.hero__caption) says so. Whatever goes in must show invented or no player
-           names: a live capture shows real players', and so do the offline renderer's scenes. Until a file loads the
-           slot shows the crest; ?slots in the address shows the file names instead. -->
-      <figure class="slot slot--hero" data-media="media/hero.mp4 media/hero.webm media/hero.gif media/hero.png media/hero.jpg" data-alt="RealmBoard's scoreboard in a match on Brightmarsh: both teams in one table with a symbol for each stat, the best values in gold, team totals, items and a summary bar, the game blurred behind it.">
-        <div class="slot__brand" aria-hidden="true">
-          <svg class="crest crest--hero" viewBox="0 0 64 64" width="144" height="144">
-            <use href="#crest-steel"/>
-            <g clip-path="url(#crest-rim)"><g transform="rotate(36.1 32 32)"><rect class="crest__light" x="23" y="-40" width="18" height="150" fill="url(#crest-sheen)"/></g></g>
-            <use href="#crest-core"/>
-          </svg>
-        </div>
-        <div class="slot__fill">
-          <p class="slot__what">Hero slot</p>
-          <p class="slot__file">site/media/hero.png or .jpg (a still), hero.mp4, .webm or .gif (a loop)</p>
-          <p class="slot__hint">The scoreboard open in a match, both teams and the party bars visible. This is the first thing a visitor sees.</p>
-        </div>
+      <!-- MEDIA (owner): the strong visual above the fold, the RealmBoard scoreboard: media/hero.jpg (2000x1125) with WebP
+           copies hero-1000.webp and hero-2000.webp. It is written out here rather than filled by site.js, so the browser
+           finds it in the first HTML and asks for it early, and its space is held before it arrives. To swap it, replace
+           the three files and keep the sizes, or change them here; the og:image, the JSON-LD and sitemap.xml name it too. Today a capture of a real match with the ten player names painted over by invented ones; the
+           caption under the figure (.hero__caption) says so. Whatever goes in must show invented or no player names: a
+           live capture shows real players', and so do the offline renderer's scenes. -->
+      <figure class="slot slot--hero is-filled">
+        <a href="media/hero.jpg" target="_blank" rel="noopener" title="Open the picture at full size"><picture><source type="image/webp" srcset="media/hero-1000.webp 1000w, media/hero-2000.webp 2000w" sizes="(max-width: 56rem) 92vw, min(56rem, calc(92vw - 15rem))"><img src="media/hero.jpg" width="2000" height="1125" alt="RealmBoard's scoreboard in a match on Brightmarsh: both teams in one table with a symbol for each stat, the best values in gold, team totals, items and a summary bar, the game blurred behind it." fetchpriority="high"></picture></a>
       </figure>
 
       <p class="hero__caption">RealmBoard's scoreboard in a match. The player names are invented.</p>
@@ -126,13 +156,9 @@
           <p>See who you are playing with and against.</p>
         </header>
         <div class="mod__body">
-          <!-- MEDIA (owner): site/media/realmboard.png|jpg|gif: the scoreboard open in a match, party bars visible. -->
-          <figure class="slot" data-media="media/realmboard.png media/realmboard.jpg media/realmboard.gif" data-alt="The RealmBoard scoreboard over a local Shooting Range fight with ten champion bots: both teams in one table, the best value of each column in gold, the summary bar below.">
-            <div class="slot__fill">
-              <p class="slot__what">Screenshot slot</p>
-              <p class="slot__file">site/media/realmboard.png</p>
-              <p class="slot__hint">The scoreboard open in a match, party bars visible.</p>
-            </div>
+          <!-- MEDIA (owner): media/realmboard.jpg (1600x1000) with WebP copies realmboard-800.webp and realmboard-1600.webp: the scoreboard over a Shooting Range fight with bots. -->
+          <figure class="slot is-filled">
+            <a href="media/realmboard.jpg" target="_blank" rel="noopener" title="Open the picture at full size"><picture><source type="image/webp" srcset="media/realmboard-800.webp 800w, media/realmboard-1600.webp 1600w" sizes="(max-width: 56rem) calc(92vw - 2.5rem), min(53.5rem, calc(92vw - 17.5rem))"><img src="media/realmboard.jpg" width="1600" height="1000" alt="The RealmBoard scoreboard over a local Shooting Range fight with ten champion bots: both teams in one table, the best value of each column in gold, the summary bar below." loading="lazy" decoding="async"></picture></a>
           </figure>
           <dl class="rows">
             <div><dt>Scoreboard</dt><dd>Replaces the Tab board: both teams in one table with damage, healing, shielding, objective time, items and ultimate charge, and the best value of each column highlighted.</dd></div>
@@ -159,13 +185,9 @@
           <p>Change how your champion looks, on your screen only.</p>
         </header>
         <div class="mod__body">
-          <!-- MEDIA (owner): site/media/realmforge.png|jpg|gif: the Colors tab beside a recolored champion. -->
-          <figure class="slot" data-media="media/realmforge.png media/realmforge.jpg media/realmforge.gif" data-alt="The RealmForge Colors tab beside Io in Stellar Protector, recolored with the Synthwave look.">
-            <div class="slot__fill">
-              <p class="slot__what">Screenshot slot</p>
-              <p class="slot__file">site/media/realmforge.png</p>
-              <p class="slot__hint">The Colors tab beside a recolored champion.</p>
-            </div>
+          <!-- MEDIA (owner): media/realmforge.jpg (1600x1000) with WebP copies realmforge-800.webp and realmforge-1600.webp: the Colors tab beside a recolored champion. -->
+          <figure class="slot is-filled">
+            <a href="media/realmforge.jpg" target="_blank" rel="noopener" title="Open the picture at full size"><picture><source type="image/webp" srcset="media/realmforge-800.webp 800w, media/realmforge-1600.webp 1600w" sizes="(max-width: 56rem) calc(92vw - 2.5rem), min(53.5rem, calc(92vw - 17.5rem))"><img src="media/realmforge.jpg" width="1600" height="1000" alt="The RealmForge Colors tab beside Io in Stellar Protector, recolored with the Synthwave look." loading="lazy" decoding="async"></picture></a>
           </figure>
           <dl class="rows">
             <div><dt>Skins</dt><dd>Wear body, weapon and mount skins on the champion you play. Companions such as pets and turrets wear the look you save for them.</dd></div>
@@ -196,13 +218,9 @@
           <p>Queue for a match without leaving the Shooting Range.</p>
         </header>
         <div class="mod__body">
-          <!-- MEDIA (owner): site/media/realmqueue.png|jpg|gif: champion select open over the Shooting Range. -->
-          <figure class="slot" data-media="media/realmqueue.png media/realmqueue.jpg media/realmqueue.gif" data-alt="RealmQueue's Shooting Range page: Siege maps as tiles with their loading art, Dawnforge marked as the map you are on.">
-            <div class="slot__fill">
-              <p class="slot__what">Screenshot slot</p>
-              <p class="slot__file">site/media/realmqueue.png</p>
-              <p class="slot__hint">The draft panel open over the Shooting Range.</p>
-            </div>
+          <!-- MEDIA (owner): media/realmqueue.jpg (1600x1000) with WebP copies realmqueue-800.webp and realmqueue-1600.webp: the Shooting Range page's map tiles. -->
+          <figure class="slot is-filled">
+            <a href="media/realmqueue.jpg" target="_blank" rel="noopener" title="Open the picture at full size"><picture><source type="image/webp" srcset="media/realmqueue-800.webp 800w, media/realmqueue-1600.webp 1600w" sizes="(max-width: 56rem) calc(92vw - 2.5rem), min(53.5rem, calc(92vw - 17.5rem))"><img src="media/realmqueue.jpg" width="1600" height="1000" alt="RealmQueue's Shooting Range page: Siege maps as tiles with their loading art, Dawnforge marked as the map you are on." loading="lazy" decoding="async"></picture></a>
           </figure>
           <dl class="rows">
             <div><dt>Queue</dt><dd>Pick a queue from the range and keep practicing until the match is found.</dd></div>
@@ -230,13 +248,9 @@
           <p>Load voice and sound packs beside the game.</p>
         </header>
         <div class="mod__body">
-          <!-- MEDIA (owner): site/media/realmaudio.png|jpg|gif: the Packs tab with a pack switched on. -->
-          <figure class="slot" data-media="media/realmaudio.png media/realmaudio.jpg media/realmaudio.gif" data-alt="RealmAudio's Packs tab: three Tempest sound mods, one of them switched on.">
-            <div class="slot__fill">
-              <p class="slot__what">Screenshot slot</p>
-              <p class="slot__file">site/media/realmaudio.png</p>
-              <p class="slot__hint">The Packs tab with a pack switched on.</p>
-            </div>
+          <!-- MEDIA (owner): media/realmaudio.jpg (1600x1000) with WebP copies realmaudio-800.webp and realmaudio-1600.webp: the Packs tab with a pack switched on. -->
+          <figure class="slot is-filled">
+            <a href="media/realmaudio.jpg" target="_blank" rel="noopener" title="Open the picture at full size"><picture><source type="image/webp" srcset="media/realmaudio-800.webp 800w, media/realmaudio-1600.webp 1600w" sizes="(max-width: 56rem) calc(92vw - 2.5rem), min(53.5rem, calc(92vw - 17.5rem))"><img src="media/realmaudio.jpg" width="1600" height="1000" alt="RealmAudio's Packs tab: three Tempest sound mods, one of them switched on." loading="lazy" decoding="async"></picture></a>
           </figure>
           <dl class="rows">
             <div><dt>Packs</dt><dd>A folder of <code>.pck</code> files, a single <code>.pck</code> or a Tempest <code>.tempest</code> mod. A voice language is a pack too.</dd></div>
@@ -261,13 +275,9 @@
           <p>More frames and less waiting, each change measured.</p>
         </header>
         <div class="mod__body">
-          <!-- MEDIA (owner): site/media/realmboost.png|jpg|gif: the Realm Boost Settings tab with the frame cap choice. -->
-          <figure class="slot" data-media="media/realmboost.png media/realmboost.jpg media/realmboost.gif" data-alt="RealmBoost's Settings tab: the frame cap in matches and in menus, its toggle key, and garbage collection when it cannot be seen.">
-            <div class="slot__fill">
-              <p class="slot__what">Screenshot slot</p>
-              <p class="slot__file">site/media/realmboost.png</p>
-              <p class="slot__hint">The Realm Boost Settings tab with the frame cap choice.</p>
-            </div>
+          <!-- MEDIA (owner): media/realmboost.jpg (1600x1000) with WebP copies realmboost-800.webp and realmboost-1600.webp: the Realm Boost Settings tab with the frame cap choice. -->
+          <figure class="slot is-filled">
+            <a href="media/realmboost.jpg" target="_blank" rel="noopener" title="Open the picture at full size"><picture><source type="image/webp" srcset="media/realmboost-800.webp 800w, media/realmboost-1600.webp 1600w" sizes="(max-width: 56rem) calc(92vw - 2.5rem), min(53.5rem, calc(92vw - 17.5rem))"><img src="media/realmboost.jpg" width="1600" height="1000" alt="RealmBoost's Settings tab: the frame cap in matches and in menus, its toggle key, and garbage collection when it cannot be seen." loading="lazy" decoding="async"></picture></a>
           </figure>
           <dl class="rows">
             <div><dt>A cheaper HUD</dt><dd>The HUD does less work every frame: about 7% more frames in the Shooting Range with the cap off.</dd></div>

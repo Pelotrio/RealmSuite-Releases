@@ -47,7 +47,8 @@ function tryMedia(slot) {
 // ?slots in the address shows the empty slots, so the owner can see where each file goes.
 if (new URLSearchParams(location.search).has("slots")) document.documentElement.classList.add("show-slots");
 
-for (const slot of document.querySelectorAll("[data-media]")) tryMedia(slot);
+// A slot in a hidden section stays empty: asking for its files would only cost requests.
+for (const slot of document.querySelectorAll("[data-media]")) if (!slot.closest("[hidden]")) tryMedia(slot);
 
 // A link to a question opens it.
 function openTarget() {
