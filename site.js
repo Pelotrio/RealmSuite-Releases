@@ -1,86 +1,154 @@
-// RealmSuite landing page. Two jobs, both optional: fill the media slots whose files exist, and render the
-// GitHub release notes. Without script, or when the API does not answer, the page is complete as written.
 "use strict";
 
-const repo = document.querySelector('meta[name="realm-repo"]').content;
-const repoSet = !repo.includes("OWNER");
+const menu = document.querySelector(".menu");
+const nav = document.getElementById("primary");
+const links = [...nav.querySelectorAll("a")];
+const sections = links.map(a => document.querySelector(a.hash));
+const mobile = matchMedia("(max-width: 900px)");
 
-// --- media slots: data-media lists files to try, in order; the first that loads replaces the placeholder. ---
-
-function tryMedia(slot) {
-  const files = slot.dataset.media.split(/\s+/).filter(Boolean);
-  const host = slot.querySelector(".plate__in") ?? slot;
-
-  const next = () => {
-    const file = files.shift();
-    if (!file) return;
-
-    const video = /\.(mp4|webm)$/i.test(file);
-    const el = document.createElement(video ? "video" : "img");
-    const done = () => {
-      slot.classList.add("is-filled");
-      if (video) { host.prepend(el); return; }
-      // A picture opens at its full size.
-      const link = Object.assign(document.createElement("a"), { href: file, target: "_blank", rel: "noopener", title: "Open the picture at full size" });
-      link.append(el);
-      host.prepend(link);
-    };
-    const fail = () => { el.remove(); next(); };
-
-    if (video) {
-      Object.assign(el, { muted: true, loop: true, autoplay: true, playsInline: true, preload: "metadata" });
-      el.setAttribute("aria-label", slot.dataset.alt ?? "RealmSuite in the game");
-      el.addEventListener("loadeddata", done, { once: true });
-      el.addEventListener("error", fail, { once: true });
-      el.src = file;
-    } else {
-      el.alt = slot.dataset.alt ?? "";
-      el.decoding = "async";
-      el.addEventListener("load", done, { once: true });
-      el.addEventListener("error", fail, { once: true });
-      el.src = file;
-    }
-  };
-  next();
+function showMenu(open) {
+  menu.hidden = !mobile.matches;
+  menu.setAttribute("aria-expanded", String(open));
+  nav.classList.toggle("collapsed", !open && mobile.matches);
 }
 
-// ?slots in the address shows the empty slots, so the owner can see where each file goes.
-if (new URLSearchParams(location.search).has("slots")) document.documentElement.classList.add("show-slots");
+showMenu(false);
+mobile.addEventListener("change", () => showMenu(false));
+menu.addEventListener("click", () => showMenu(menu.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", event => {
+  if (!menu.contains(event.target)) showMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    showMenu(false);
+    menu.focus();
+  }
+});
 
-// A slot in a hidden section stays empty: asking for its files would only cost requests.
-for (const slot of document.querySelectorAll("[data-media]")) if (!slot.closest("[hidden]")) tryMedia(slot);
+function selectSection() {
+  const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const current = end ? sections.length - 1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight / 3);
+  links.forEach((link, i) => {
+    if (i === current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
 
-// A link to a question opens it.
+addEventListener("scroll", selectSection, { passive: true });
+addEventListener("resize", selectSection);
+
+// Without JavaScript each link jumps to its article, and all guides remain readable.
+const library = document.getElementById("mods");
+const strip = library.querySelector(".tabs");
+const tabs = [...strip.querySelectorAll("a")];
+const panels = tabs.map(tab => document.querySelector(tab.hash));
+strip.setAttribute("role", "tablist");
+const column = matchMedia("(min-width: 1001px)");
+function setOrientation() {
+  strip.setAttribute("aria-orientation", column.matches ? "vertical" : "horizontal");
+}
+setOrientation();
+column.addEventListener("change", setOrientation);
+
+function activate(index) {
+  tabs.forEach((tab, i) => {
+    tab.setAttribute("aria-selected", String(index === i));
+    tab.tabIndex = index === i ? 0 : -1;
+    panels[i].hidden = index !== i;
+  });
+}
+
+function pick(index) {
+  activate(index);
+  history.replaceState(null, "", tabs[index].hash);
+  tabs[index].focus();
+}
+
+tabs.forEach((tab, index) => {
+  tab.setAttribute("role", "tab");
+  tab.setAttribute("aria-controls", panels[index].id);
+  panels[index].setAttribute("role", "tabpanel");
+  tab.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    pick(index);
+  });
+  tab.addEventListener("keydown", event => {
+    const next = {
+      ArrowRight: (index + 1) % tabs.length,
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      ArrowDown: column.matches ? (index + 1) % tabs.length : undefined,
+      ArrowUp: column.matches ? (index + tabs.length - 1) % tabs.length : undefined,
+      Home: 0,
+      End: tabs.length - 1,
+      " ": index,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    pick(next);
+  });
+});
+
+// Bookmarks from the old site still land on the corresponding guide.
+const aliases = { realmboard: "board", realmforge: "forge", realmqueue: "queue", realmaudio: "assets", realmboost: "boost" };
 function openTarget() {
-  const target = location.hash && document.querySelector(location.hash);
-  if (target instanceof HTMLDetailsElement) target.open = true;
+  const hash = location.hash.slice(1);
+  const target = document.getElementById(Object.hasOwn(aliases, hash) ? aliases[hash] : hash);
+  const index = panels.indexOf(target);
+  if (index >= 0) {
+    activate(index);
+    library.scrollIntoView();
+  } else if (target instanceof HTMLDetailsElement) {
+    target.open = true;
+    target.scrollIntoView();
+  }
+  selectSection();
 }
+
+activate(0);
 addEventListener("hashchange", openTarget);
 openTarget();
 
-// --- the sidebar: the link of the section in view is the selected row. ---
+const viewer = document.querySelector("dialog");
+const shot = viewer.querySelector("img");
+const viewport = viewer.querySelector(".viewport");
+const zoom = viewer.querySelector(".zoom");
 
-const links = [...document.querySelectorAll(".side__nav a")];
-const targets = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-
-function select() {
-  // The target nearest above a line a third of the way down the window; at the page's end, the last one.
-  const line = window.innerHeight / 3;
-  const atEnd = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
-  let current = targets[0], best = -Infinity;
-  for (const t of targets) {
-    const top = t.getBoundingClientRect().top;
-    if (atEnd ? top > best : top <= line && top > best) { best = top; current = t; }
-  }
-  for (const a of links) {
-    if (document.querySelector(a.getAttribute("href")) === current) a.setAttribute("aria-current", "true");
-    else a.removeAttribute("aria-current");
-  }
+function setZoom(active, x = 0.5, y = 0.5) {
+  viewport.classList.toggle("zoomed", active);
+  zoom.textContent = active ? "Fit to screen" : "Actual size";
+  viewport.scrollLeft = active ? shot.width * x - viewport.clientWidth / 2 : 0;
+  viewport.scrollTop = active ? shot.height * y - viewport.clientHeight / 2 : 0;
 }
 
-addEventListener("scroll", select, { passive: true });
-addEventListener("resize", select);
-select();
+// Start on the loadout cards or champion portraits when zooming from the toolbar.
+let focalPoint;
+zoom.addEventListener("click", () => setZoom(!viewport.classList.contains("zoomed"), ...focalPoint));
+shot.addEventListener("click", event => {
+  if (zoom.hidden) return;
+  setZoom(!viewport.classList.contains("zoomed"), event.offsetX / shot.width, event.offsetY / shot.height);
+});
+shot.addEventListener("load", () => { zoom.hidden = shot.naturalWidth <= viewport.clientWidth; });
+for (const link of document.querySelectorAll(".preview")) {
+  link.addEventListener("click", event => {
+    if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    focalPoint = link.closest("#board") ? [0.86, 0.38] : link.closest(".hero") ? [0.1, 0.25] : [];
+    shot.alt = link.querySelector("img").alt;
+    zoom.hidden = true;
+    shot.src = link.href;
+    viewer.showModal();
+  });
+}
+viewer.addEventListener("click", event => {
+  if (event.target === viewer) viewer.close();
+});
+viewer.addEventListener("close", () => {
+  setZoom(false);
+  shot.removeAttribute("src");
+});
+
+const repo = document.querySelector('meta[name="realm-repo"]').content;
 
 // --- release notes: textContent only, so a note can never inject markup. ---
 
@@ -97,63 +165,65 @@ function plain(line) {
 
 function notes(body) {
   const nodes = [];
-  let list = null;
-  for (const raw of body.replace(/\r/g, "").split("\n")) {
+  let block = null;
+  for (const raw of body.split(/\r?\n/)) {
     const line = raw.trim();
-    const bullet = /^[-*+]\s+(.*)$/.exec(line);
-    if (bullet) {
-      if (!list) { list = document.createElement("ul"); nodes.push(list); }
-      list.append(text("li", plain(bullet[1])));
+    if (!line || plain(line).startsWith("Download RealmSuite-Setup.exe below")) {
+      block = null;
       continue;
     }
-    list = null;
+    const bullet = /^[-*+]\s+(.*)$/.exec(line);
     const heading = /^#{1,6}\s+(.*)$/.exec(line);
-    if (heading) nodes.push(text("h4", plain(heading[1])));
-    else if (line) nodes.push(text("p", plain(line)));
+    if (bullet) {
+      if (block?.tagName !== "UL") {
+        block = document.createElement("ul");
+        nodes.push(block);
+      }
+      block.append(text("li", plain(bullet[1])));
+    } else if (heading) {
+      nodes.push(text("h4", plain(heading[1])));
+      block = null;
+    } else if (block?.tagName === "P") {
+      block.append(" " + plain(line));
+    } else {
+      block = text("p", plain(line));
+      nodes.push(block);
+    }
   }
   return nodes;
 }
 
-function entry(release) {
-  const article = document.createElement("article");
-  article.className = "log__entry";
-
-  const h3 = document.createElement("h3");
-  const link = text("a", release.name || release.tag_name);
-  link.href = release.html_url;
-  h3.append(link);
-  article.append(h3);
-
+function entry(release, latest) {
+  const item = document.createElement("details");
+  item.open = latest;
+  const title = text("summary", release.name || release.tag_name);
   if (release.published_at) {
-    const date = text("p", new Date(release.published_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }));
-    date.className = "log__date";
-    article.append(date);
+    const date = text("time", new Date(release.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }));
+    date.dateTime = release.published_at;
+    title.append(date);
   }
-  article.append(...notes(release.body ?? ""));
-  return article;
+  const link = text("a", "View release on GitHub ↗");
+  link.href = release.html_url;
+  link.className = "text-link";
+  item.append(title, ...notes(release.body ?? ""), link);
+  return item;
 }
 
 async function releases() {
-  if (!repoSet) return;
-
-  const abort = new AbortController();
-  const timer = setTimeout(() => abort.abort(), 6000);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6000);
   try {
     const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=6`, {
-      headers: { Accept: "application/vnd.github+json" },
-      signal: abort.signal,
+      signal: controller.signal,
     });
     if (!response.ok) return;
-
-    const shown = (await response.json()).filter(r => !r.draft);
-    if (shown.length === 0) return;
-
-    document.querySelector("[data-changelog]").replaceChildren(...shown.map(entry));
-
-    const latest = shown.find(r => !r.prerelease) ?? shown[0];
-    document.querySelector("[data-version]").textContent = `${latest.tag_name} for Windows`;
+    const shown = (await response.json()).filter(release => !release.draft && !release.prerelease);
+    if (!shown.length) return;
+    document.querySelector("[data-changelog]").replaceChildren(...shown.map((r, i) => entry(r, i === 0)));
+    document.querySelector("[data-version]").textContent = shown[0].tag_name;
+    selectSection();
   } catch {
-    // The fallback stays.
+    // The download and the direct link to GitHub work without release metadata.
   } finally {
     clearTimeout(timer);
   }
