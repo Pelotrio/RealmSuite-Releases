@@ -5,8 +5,8 @@ import test from "node:test";
 const root = new URL("../", import.meta.url);
 const read = file => readFileSync(new URL(file, root), "utf8");
 const page = read("index.html");
-const app = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])
-  ["@graph"].find(item => item["@type"] === "SoftwareApplication");
+const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])["@graph"];
+const app = graph.find(item => item["@type"] === "SoftwareApplication");
 
 test("all installer links track the latest release, even without JavaScript", () => {
   const links = [...page.matchAll(/href="([^"]+\.exe)"/g)].map(match => match[1]);
@@ -27,6 +27,10 @@ test("anchors and accessible labels have a unique target", () => {
 
 test("the page and sitemap describe the same release and permanent images", () => {
   const sitemap = read("sitemap.xml");
+  const site = graph.find(item => item["@type"] === "WebSite");
+  assert.equal(site.name, "RealmSuite");
+  assert.equal(site.url, "https://pelotrio.github.io/");
+  assert.equal(app.url, site.url + "RealmSuite-Releases/");
   assert.equal(app.softwareVersion, "2.4.0");
   assert.equal(app.dateModified, "2026-12-25");
   assert.doesNotMatch(page.split("<body")[1], /December|2026-12-/);
@@ -38,6 +42,23 @@ test("the page and sitemap describe the same release and permanent images", () =
   assert.deepEqual(images.sort(), [...new Set([app.image, ...app.screenshot])].sort());
   for (const url of app.screenshot) assert.ok(page.includes(url.slice(app.url.length)));
   assert.ok(existsSync(new URL("googlef22d51ff48ab5d8d.html", root)));
+});
+
+test("shared links identify the release and use the video poster once it is ready", () => {
+  const og = Object.fromEntries([...page.matchAll(/<meta property="og:([^"]+)" content="([^"]+)">/g)]
+    .map(([, key, value]) => [key, value]));
+  assert.ok(og.title.startsWith(app.name + " " + app.softwareVersion));
+  assert.equal(og.url, app.url);
+  assert.equal(og.image, app.image);
+  assert.equal(og["image:type"], "image/jpeg");
+  assert.ok(og["image:alt"].trim());
+  const poster = page.match(/<video [^>]+poster="([^"]+)"/)?.[1];
+  if (poster) {
+    assert.equal(og.image, new URL(poster, app.url).href);
+    assert.deepEqual([og["image:width"], og["image:height"]], ["1920", "1080"]);
+    assert.match(og["image:alt"], /replay/i);
+    assert.ok(!page.includes("media/hero.jpg"));
+  }
 });
 
 test("the site uses local assets and has no release API dependency", () => {

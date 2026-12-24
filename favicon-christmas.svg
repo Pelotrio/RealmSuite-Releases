@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -15 80 80">
+  <path fill="#1b2536" d="M32 0Q49 21 64 42Q46 51 32 64Q18 51 0 42Q15 21 32 0Z"/>
+  <path fill="#b4c3d6" d="M32 4Q48 23 60 41Q44 49 32 60Q20 49 4 41Q16 23 32 4Z"/>
+  <path fill="#e1edfc" d="M32 4 32 16 11 39 4 41Q16 23 32 4Z"/>
+  <path fill="#8195af" d="M4 41 32 34 60 41Q44 49 32 60Q20 49 4 41Z"/>
+  <path fill="#0a1121" d="M32 11Q46 28 54 40Q41 46 32 54Q23 46 10 40Q18 28 32 11Z"/>
+  <path fill="#5799ff" d="M32 16 50 39 32 50 14 39Z"/>
+  <path fill="#b9d8ff" d="M32 16V34L14 39Z"/>
+  <path fill="#367bf5" d="M14 39 32 34 50 39 32 50Z"/>
+  <path fill="#1d53cd" d="M32 34 50 39 32 50Z"/>
+  <path fill="#c93a41" stroke="#7e1d2b" stroke-width="1.5" stroke-linejoin="round" d="M18.5 13C17.5-1 27-14.5 38-12.5C48-10.5 53-2 55 6.5C49 1 46.5 1.5 44.5 10Z"/>
+  <path fill="#9a2731" d="M38-12.5C48-10.5 53-2 55 6.5C47-1 43-4 38-12.5Z"/>
+  <path fill="#e0585d" opacity=".55" d="M21.5 10C21.5 0 27-9 33-10.5C28.5-6 26 1 26.5 9Z"/>
+  <defs>
+    <g id="trim">
+      <circle cx="16.5" cy="13.8" r="4.3"/>
+      <circle cx="20.8" cy="14.4" r="4.8"/>
+      <circle cx="25.1" cy="14.8" r="4.3"/>
+      <circle cx="29.4" cy="14.8" r="4.8"/>
+      <circle cx="33.6" cy="14.5" r="4.3"/>
+      <circle cx="37.9" cy="13.7" r="4.8"/>
+      <circle cx="42.2" cy="12.5" r="4.3"/>
+      <circle cx="46.5" cy="11.2" r="4.8"/>
+    </g>
+  </defs>
+  <use href="#trim" y="1.1" fill="#8fb0cb"/>
+  <use href="#trim" fill="#e6f0f8"/>
+  <circle cx="55.3" cy="9.2" r="5.4" fill="#8fb0cb"/>
+  <circle cx="54.9" cy="8.5" r="5" fill="#e6f0f8"/>
+</svg>
