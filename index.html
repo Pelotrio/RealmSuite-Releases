@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RealmSuite — Free Paladins mod launcher for Windows</title>
-  <meta name="description" content="RealmSuite is a free Paladins launcher and in-game menu for Windows. Get 40-50% more FPS, replay matches from any angle and save builds from the scoreboard.">
+  <meta name="description" content="RealmSuite is a free Paladins launcher and in-game menu for Windows. Depending on your PC, you could get 40-50% more FPS. Replay matches and save builds.">
   <link rel="canonical" href="https://pelotrio.github.io/RealmSuite-Releases/">
   <meta name="robots" content="max-image-preview:large">
   <!-- How the link looks when it is shared (Discord, Reddit, Steam, X). -->
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="RealmSuite">
   <meta property="og:url" content="https://pelotrio.github.io/RealmSuite-Releases/">
   <meta property="og:title" content="RealmSuite 2.4.0 — Performance and match replays for Paladins">
-  <meta property="og:description" content="RealmSuite is a free Paladins launcher and in-game menu for Windows. Get 40-50% more FPS, replay matches from any angle and save builds from the scoreboard.">
+  <meta property="og:description" content="RealmSuite is a free Paladins launcher and in-game menu for Windows. Depending on your PC, you could get 40-50% more FPS. Replay matches and save builds.">
   <meta property="og:image" content="https://pelotrio.github.io/RealmSuite-Releases/media/hero.jpg">
   <meta property="og:image:width" content="2000">
   <meta property="og:image:height" content="1250">
@@ -30,7 +30,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "RealmSuite",
-        "description": "RealmSuite is a free Paladins launcher and in-game menu for Windows. Get 40-50% more FPS, replay matches from any angle and save builds from the scoreboard.",
+        "description": "RealmSuite is a free Paladins launcher and in-game menu for Windows. Depending on your PC, you could get 40-50% more FPS. Replay matches and save builds.",
         "url": "https://pelotrio.github.io/RealmSuite-Releases/",
         "applicationCategory": "GameApplication",
         "applicationSubCategory": "Game mod",
@@ -64,6 +64,7 @@
         <a href="#replays">Replays</a>
         <a href="#boost">Performance</a>
         <a href="#loadouts">Loadouts</a>
+        <a href="#mods">Mods</a>
         <a href="#install">Install</a>
         <a href="#faq">Help</a>
       </nav>
@@ -77,15 +78,15 @@
       <div class="snow" aria-hidden="true"></div>
       <div class="wrap">
         <a class="edition" href="https://github.com/Pelotrio/RealmSuite-Releases/releases">
-          <span>RealmSuite 2.4.0</span> <time datetime="2026-12-25">25 December 2026</time>
+          <span>RealmSuite 2.4.0</span> Release notes ↗
         </a>
-        <h1 id="headline">Play Paladins with<br> <em>40-50% more FPS.</em></h1>
-        <p>RealmSuite is a free launcher and in-game menu for Paladins. Get fewer stutters than the stock game and replay matches from any player’s view.</p>
+        <h1 id="headline">Paladins can run at<br> <em>40-50% more FPS.</em></h1>
+        <p>RealmSuite is a free Paladins launcher and in-game menu. It cuts stutters and saves replays. FPS gains over the stock game vary by PC.</p>
         <div class="actions">
           <a class="button" href="https://github.com/Pelotrio/RealmSuite-Releases/releases/latest/download/RealmSuite-Setup.exe"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 0h9v9H0zM11 0h9v9h-9zM0 11h9v9H0zM11 11h9v9h-9z"/></svg> Download for Windows</a>
           <a class="more" href="#replays">Explore replays <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="meta">64-bit Windows <span aria-hidden="true">·</span> Requires Paladins <span aria-hidden="true">·</span> <a href="#safe">Before you install</a></div>
+        <div class="meta">64-bit Windows <span aria-hidden="true">·</span> <span class="requires">Requires Paladins</span> <span aria-hidden="true">·</span> <a href="#safe">Before you install</a></div>
       </div>
     </section>
 
@@ -160,7 +161,7 @@
               <text x="311" y="31" fill="#ffce96">Stutter</text>
             </svg>
           </figure>
-          <p class="note">In 2.4.0, <strong>Smooth garbage collection</strong> tries to wait until you die to free up memory. That makes a pause mid-fight less likely.</p>
+          <p class="note">In 2.4.0, <strong>Smooth garbage collection</strong> waits for the camera to switch. The brief pause comes as the kill cam or the next view starts instead of the instant you die.</p>
         </div>
       </div>
     </section>
@@ -181,12 +182,45 @@
       </div>
     </section>
 
-    <section class="wrap holiday" id="christmas" aria-labelledby="christmas-title">
+    <section class="wrap block mods" id="mods" aria-labelledby="mods-title">
       <div>
-        <div class="label">25–27 December 2026</div>
-        <h2 id="christmas-title">The lights stay up through 27 December.</h2>
-        <p>The launcher and the <kbd>F1</kbd> menu switch back automatically. To turn off the lights and snow sooner, uncheck <strong>Christmas look</strong> in Settings.</p>
+        <div class="label">More mods</div>
+        <h2 id="mods-title">What else is in the F1 menu?</h2>
       </div>
+      <dl>
+        <div id="forge">
+          <dt><svg viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-7-2.5H-3V-4.5H6V-1L3.5.5V3L5.5 5H-5L-3 3V.5L-7-1Z"/></svg>Forge</dt>
+          <dd>Mix skins and ability effects in a look only you can see.</dd>
+        </div>
+        <div id="crosshair">
+          <dt><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5"/><path d="M0-7.5V-3M0 3V7.5M-7.5 0H-3M3 0H7.5"/><circle r="1" fill="currentColor" stroke="none"/></svg>Crosshair</dt>
+          <dd>Draw a different crosshair for each champion and share it with a code.</dd>
+        </div>
+        <div id="queue">
+          <dt><svg viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-3.5-5.5 5 0-3.5 5.5Z"/></svg>Queue</dt>
+          <dd>Practice in the Shooting Range while you wait for a match.</dd>
+        </div>
+        <div id="assets">
+          <dt><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-6" y="-6" width="5" height="5" rx="1.2"/><rect x="1" y="-6" width="5" height="5" rx="1.2"/><rect x="-6" y="1" width="5" height="5" rx="1.2"/><rect x="1" y="1" width="5" height="5" rx="1.2"/></svg>Assets</dt>
+          <dd>Drop map, skin and sound packs onto the launcher, then drag them into priority order.</dd>
+        </div>
+        <div>
+          <dt><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-6.5" y="-5.5" width="13" height="11" rx="1.5"/><path d="M-6.5-1.75H6.5M-1.75-1.75V5.5"/></svg>Board</dt>
+          <dd>Compare both teams’ items, loadouts and stats on the scoreboard.</dd>
+        </div>
+        <div id="stats">
+          <dt><svg viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-7 6H7"/><rect x="-5.5" y=".5" width="3" height="5.5" rx="1"/><rect x="-1.5" y="-2.5" width="3" height="8.5" rx="1"/><rect x="2.5" y="-6" width="3" height="12" rx="1"/></svg>Stats</dt>
+          <dd>Open a death recap to see which abilities hit you and how much damage each dealt.</dd>
+        </div>
+        <div id="input">
+          <dt><svg viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-3.5-4.5H3.5C5.6-4.5 6.4-3.6 6.7-1.5L7.2 2.8C7.5 5 5.5 6.2 4.4 4.6L3 2.8H-3L-4.4 4.6C-5.5 6.2-7.5 5-7.2 2.8L-6.7-1.5C-6.4-3.6-5.6-4.5-3.5-4.5ZM-5-.8H-2.2M-3.6-2.2V.6"/><g fill="currentColor" stroke="none"><circle cx="2.6" r=".95"/><circle cx="4.4" cy="-1.7" r=".95"/></g></svg>Input</dt>
+          <dd>Adjust controller stick deadzones, aim speed and the response curve.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="wrap holiday" id="christmas" aria-labelledby="christmas-title">
+      <h2 id="christmas-title">The launcher and F1 menu have a Christmas look.</h2>
       <div class="placeholder" id="launcher">Launcher · Screenshot placeholder</div>
       <a class="preview" href="media/christmas-menu.png">
         <img src="media/christmas-menu.png" width="980" height="820" alt="The F1 menu with lights, falling snow and a Christmas tree beside Boost settings." loading="lazy">
@@ -220,10 +254,6 @@
         <details id="files">
           <summary>Where are my replays?</summary>
           <p>Open <kbd>F1</kbd> → <strong>Replays</strong> in the lobby. The files are in <code>%LOCALAPPDATA%\RealmSuite\replays</code>. Playback requires the same game and engine versions that recorded the match.</p>
-        </details>
-        <details id="mods">
-          <summary>What else can I change?</summary>
-          <p>Make a crosshair for each champion, adjust your controller, change skins on your screen with <strong>Forge</strong> or queue from the Shooting Range. Drop map, skin and sound packs onto the launcher to add them to <strong>Assets</strong>.</p>
         </details>
         <details id="update-title">
           <summary>How do I update RealmSuite?</summary>

@@ -34,8 +34,7 @@
   <path fill="url(#sky)" d="M0 0h880v620H0z"/>
   <circle cx="318" cy="177" r="177" fill="url(#moonlight)"/>
   <circle cx="318" cy="177" r="52" fill="#f3f9ff"/>
-  <path fill="#d2eaff" d="M270 158a52 52 0 0 0 94 43 54 54 0 0 1-94-43" opacity=".6"/>
-  <use href="#star" transform="translate(203 112) scale(.67)"/>
+  <use href="#star" transform="translate(232 100) scale(.67)"/>
   <use href="#star" transform="translate(466 73) scale(.48)"/>
   <use href="#star" transform="translate(802 141) scale(.66)"/>
   <use href="#star" transform="translate(424 198) scale(.42)"/>
@@ -43,8 +42,8 @@
   <path stroke="#bce2ff" stroke-width="2.5" stroke-linecap="round" d="M211 223h0m59-162h0m104 43h0m78 58h0m36 93h0m-101 20h0m-155-123h0M715 71h0m-18 134h0m-43-119h0m194 109h0m-65-84h0m-60 12h0m-209 23h0m77-62h0"/>
   <path fill="#5381a8" d="M0 350 140 210 290 360 392 246 470 320 596 195 775 355 866 215 880 218V600H0Z"/>
   <path fill="#afd2ec" d="m219 288 71 72 102-114-34 74 36-32-82 133ZM470 320l126-125-62 103 11-35-39 61 4-23ZM775 355l91-140-39 121-4-35-72 104Z"/>
-  <path fill="#345879" d="M0 430 206 236 373 417 493 284 555 362 718 197 880 367V601H0Z"/>
-  <path fill="#8bb4d7" d="M206 236 373 417 295 361 242 322 255 349ZM493 284 410 422 449 334ZM718 197 667 338 673 289 593 408 610 364 537 425Z"/>
+  <path fill="#345879" d="M0 430 188 284 373 417 493 284 555 362 718 197 880 367V601H0Z"/>
+  <path fill="#8bb4d7" d="M188 284 373 417 295 361 242 322 255 349ZM493 284 410 422 449 334ZM718 197 667 338 673 289 593 408 610 364 537 425Z"/>
   <path fill="#22415e" d="M0 414 227 357 391 461 577 384 721 414 880 325V551H0Z"/>
   <g fill="#18334f">
     <use href="#grove" x="112" y="346"/><use href="#grove" x="245" y="387"/>
@@ -126,6 +125,7 @@
   </g>
   <path fill="#1b3654" d="M0 549Q318 563 473 594Q701 565 880 524V620H0Z"/>
   <g fill="#0c1d31">
+    <path d="M0 442 68 462 109 433 146 468 191 444 229 461 248 560 0 596Z"/>
     <use href="#grove" transform="translate(-30 352) scale(2.3)"/>
     <use href="#grove" transform="translate(738 387) scale(2)"/>
   </g>

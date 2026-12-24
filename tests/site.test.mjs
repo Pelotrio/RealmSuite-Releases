@@ -22,14 +22,14 @@ test("anchors and accessible labels have a unique target", () => {
   for (const [, target] of page.matchAll(/(?:href="#|aria-labelledby="|aria-describedby=")([^"]+)"/g)) {
     assert.ok(ids.includes(target), target);
   }
-  for (const id of ["main", "replays", "boost", "loadouts", "install", "faq"]) assert.ok(ids.includes(id));
+  for (const id of ["main", "replays", "boost", "loadouts", "mods", "install", "faq"]) assert.ok(ids.includes(id));
 });
 
 test("the page and sitemap describe the same release and permanent images", () => {
   const sitemap = read("sitemap.xml");
   assert.equal(app.softwareVersion, "2.4.0");
   assert.equal(app.dateModified, "2026-12-25");
-  assert.ok(page.includes(`datetime="${app.dateModified}"`));
+  assert.doesNotMatch(page.split("<body")[1], /December|2026-12-/);
   assert.ok(page.includes(`property="og:image" content="${app.image}"`));
   assert.ok(page.includes(`rel="canonical" href="${app.url}"`));
   assert.ok(sitemap.includes(`<lastmod>${app.dateModified}</lastmod>`));
@@ -49,8 +49,17 @@ test("the site uses local assets and has no release API dependency", () => {
   assert.doesNotMatch(read("site.js") + read("season.js"), /\bfetch\(|XMLHttpRequest/);
   assert.match(css, /prefers-reduced-motion: no-preference/);
   assert.match(css, /:root:not\(\.winter\) \.holiday \{ display: none;/);
-  assert.ok(page.includes("40-50% more FPS"));
+  assert.match(page, /<h1[^>]*>Paladins can run at[\s\S]*?40-50% more FPS\.<\/em><\/h1>/);
+  assert.match(app.description, /Depending on your PC, you could get 40-50% more FPS/);
   assert.doesNotMatch(page, /\b\d+\s+FPS\b/);
+});
+
+test("all seven other mods have an icon and visible instructions after Loadouts", () => {
+  const section = page.match(/<section [^>]+id="mods"[^>]*>([\s\S]+?)<\/section>/);
+  assert.ok(section.index > page.indexOf('id="loadouts"'));
+  assert.doesNotMatch(section[0], /<details|\s+hidden[ >]/);
+  const names = [...section[1].matchAll(/<dt><svg [^>]*aria-hidden="true">.*?<\/svg>(\w+)<\/dt>\s*<dd>[^<]+<\/dd>/g)];
+  assert.deepEqual(names.map(match => match[1]), ["Forge", "Crosshair", "Queue", "Assets", "Board", "Stats", "Input"]);
 });
 
 test("every preview has a full-size fallback, dimensions and a description", () => {

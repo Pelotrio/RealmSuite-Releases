@@ -50,7 +50,7 @@ header, footer { font-size: 14px; color: var(--copy); }
 header { border-bottom: 1px solid var(--line); }
 .bar { min-height: 76px; gap: 28px; font-weight: 500; }
 .brand { color: var(--ink); font-size: 21px; font-weight: 600; letter-spacing: -.04em; gap: 7px; }
-nav { margin-inline: auto; gap: clamp(16px, 2.4vw, 40px); }
+nav { margin-inline: auto; gap: clamp(15px, 1.9vw, 32px); }
 nav a, footer a, .discord { padding-block: 10px; }
 .button { justify-content: center; color: var(--accent-ink); background: var(--accent); font-weight: 600; border-radius: 8px; padding: 16px 25px; }
 .button:hover { background: white; color: var(--accent-ink); text-decoration: none; }
@@ -117,8 +117,15 @@ nav a, footer a, .discord { padding-block: 10px; }
 #board .preview { aspect-ratio: 8 / 5; }
 #board img { width: 170%; max-width: none; margin-left: -70%; }
 #board figcaption { margin-top: 10px; }
+.mods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 3.5%; border-top: 1px solid var(--line); }
+.mods h2 { font-size: clamp(26px, 2.2vw, 32px); margin-bottom: 0; }
+.mods dl { display: contents; }
+.mods dt { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
+.mods svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 1.4; color: var(--accent); }
+.mods dd { color: var(--copy); font-size: 15px; line-height: 1.55; margin: 7px 0 0; text-wrap: pretty; }
 :root:not(.winter) .holiday { display: none; }
-.holiday { display: grid; grid-template-columns: 1.25fr 1.3fr 1fr; align-items: center; gap: 3%; padding-block: 52px; border-top: 1px solid var(--line); }
+.holiday { display: grid; grid-template-columns: 1.33fr 1fr; align-items: center; gap: 26px 3%; padding-block: 52px; border-top: 1px solid var(--line); }
+.holiday h2 { grid-column: 1 / -1; margin: 0; font-size: clamp(26px, 2.4vw, 36px); }
 #launcher { aspect-ratio: 124 / 78; border-radius: 12px; }
 .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; margin: 36px 0; counter-reset: step; }
 .steps li { counter-increment: step; border-top: 1px solid #3c4c62; padding-top: 20px; }
@@ -160,8 +167,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .hero::before { width: 55%; background-position: right 22%; }
   .actions { gap: 18px; }
   .scene { gap: 22px; }
-  .holiday { grid-template-columns: 1.3fr 1fr; gap: 22px; }
-  .holiday > div:first-child { grid-column: 1/-1; }
+  .mods { grid-template-columns: repeat(2, 1fr); gap: 24px 6%; }
 }
 @media (max-width: 759px) {
   .wrap { width: min(90%, 570px); }
@@ -181,9 +187,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .placeholder { font-size: 12px; }
   .graph { padding: 16px; }
   #board { order: 1; }
-  .holiday { gap: 12px; }
-  .holiday h2 { margin-bottom: 12px; }
-  #launcher { font-size: 11px; }
+  .holiday { grid-template-columns: 1fr; gap: 18px; }
+  .holiday .preview { margin-inline: auto; }
   .steps { margin: 24px 0; gap: 18px; }
   .steps li { padding-top: 14px; }
   .steps li::before { display: inline; margin-right: 12px; }
@@ -192,28 +197,29 @@ body:has(dialog[open]) { overflow: hidden; }
   footer .brand { width: 100%; }
 }
 @media (max-width: 540px) {
+  .mods { grid-template-columns: 1fr; gap: 20px; }
+  .mods dd { margin: 2px 0 0 33px; }
   .bar { gap: 0 12px; }
   .brand { font-size: 18px; gap: 4px; }
   .brand img { width: 30px; height: 30px; }
-  nav { font-size: 13px; gap: 6px; }
+  nav { font-size: 12px; gap: 5px; }
   .compact { font-size: 13px; padding: 8px 11px; }
   .more, .discord span { display: none; }
 }
 @media (max-width: 370px) {
   nav, .edition, .meta { font-size: 11px; }
-  .compact svg { display: none; }
+  .compact svg, .meta .requires, .meta .requires + span { display: none; }
 }
 
 /* The seasonal art uses the launcher's night, ice and gold palette. */
 .winter { --accent: #ffda92; --page: #0e1826; --panel: #132339; --line: #2b405b; }
 .winter header { position: relative; }
-.holiday h2 { font-size: clamp(29px, 2.5vw, 36px); }
 .winter header::after { content: ""; position: absolute; z-index: 1; width: 100%; height: 36px; background: url(media/lights.svg) repeat-x top center; pointer-events: none; }
 .winter .hero { background: var(--page); }
 .winter .hero::before {
   width: min(62%, 980px); height: 100%;
   background: url(media/valley.svg) right bottom / 100% auto no-repeat;
-  mask-image: linear-gradient(90deg, transparent 4%, #0004 19%, black 36%);
+  mask-image: linear-gradient(90deg, transparent 4%, #0004 19%, black 29%);
 }
 .winter .snow {
   position: absolute; inset: 0 0 0 59%; pointer-events: none; overflow: hidden;
@@ -228,7 +234,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (min-width: 760px) and (max-width: 1100px) {
   .winter .hero p { max-width: 48%; }
-  .winter .hero::before { mask-image: linear-gradient(90deg, transparent 10%, #0003 23%, black 36%); }
+  .winter .hero::before { mask-image: linear-gradient(90deg, transparent 10%, #0003 22%, black 29%); }
   .winter .more { display: none; }
 }
 @media (max-width: 759px) {

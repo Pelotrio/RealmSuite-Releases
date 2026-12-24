@@ -14,7 +14,7 @@ Run `node --test tests/site.test.mjs` to check the static site. Run `node --test
 
 ### Preparing the 2.4.0 captures
 
-Review the files for names, paths, notifications, chat and FPS counters before copying them into `media/`. Use fictional names and no audio. Each gameplay capture is 1920 × 1080.
+Player names may appear in the replay stills and clip. Keep logins, file paths, notifications, chat and FPS counters out of all captures. Use a silent clip. Each gameplay capture is 1920 × 1080.
 
 | File | What to show |
 | --- | --- |
