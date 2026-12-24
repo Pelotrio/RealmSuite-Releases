@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 620">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0e1826"/><stop offset=".48" stop-color="#1f4168"/><stop offset=".78" stop-color="#8abbdc"/>
+    </linearGradient>
+    <linearGradient id="fir" x2=".28" y2="1">
+      <stop stop-color="#061932"/><stop offset=".75" stop-color="#17415b"/><stop offset="1" stop-color="#0a233b"/>
+    </linearGradient>
+    <radialGradient id="moonlight">
+      <stop stop-color="#e2f5ff"/><stop offset=".22" stop-color="#a8d7ff" stop-opacity=".48"/><stop offset="1" stop-color="#4f9eef" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fffacd"/><stop offset=".18" stop-color="#ffd67b" stop-opacity=".69"/><stop offset="1" stop-color="#ffbf52" stop-opacity="0"/>
+    </radialGradient>
+    <g id="lamp">
+      <circle r="14" fill="currentColor" opacity=".14"/><circle r="8" fill="currentColor" opacity=".32"/>
+      <circle r="4.3" fill="currentColor"/><circle r="2" fill="#ffffdd"/>
+    </g>
+    <path id="star" d="M0-15 2-3 10 0 2 2 0 15-2 2-10 0-2-3Z" fill="#ffe5ab"/>
+    <path id="pine" d="M0 0-13 40-7 38-20 66-13 64-27 94-19 91-30 118H30L19 91 27 94 13 64 20 66 7 38 13 40Z"/>
+    <g id="grove">
+      <use href="#pine" transform="translate(0 41) scale(.66)"/>
+      <use href="#pine" x="30"/><use href="#pine" transform="translate(65 19) scale(.84)"/>
+      <use href="#pine" transform="translate(91 49) scale(.6)"/>
+      <use href="#pine" transform="translate(115 10) scale(.92)"/>
+    </g>
+    <g id="bough">
+      <path d="M0 0Q-48 61-100 83L-82 82-94 92-58 87-61 95-38 91-44 98-16 94-3 100 19 94 40 98 37 91 67 95 59 87 90 91 82 85 100 83Q46 48 0 0Z" fill="url(#fir)"/>
+      <path d="M0 0Q-45 54-100 83L-61 77-63 81-30 75-15 79 4 73 18 80 46 78 79 85 71 79 100 83Q45 50 0 0Z" fill="#769dc4"/>
+      <path d="M0 0Q-49 57-100 83L-61 71-66 77-35 69-22 74-8 66 4 70 13 65 34 71 28 62 61 74 53 66 100 83Q39 44 0 0Z" fill="#deedf9"/>
+      <path d="M-1 0Q13 42 46 64L34 50 69 70 59 61 100 83Q47 47-1 0Z" fill="#a8c7e2"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h880v620H0z"/>
+  <circle cx="318" cy="177" r="177" fill="url(#moonlight)"/>
+  <circle cx="318" cy="177" r="52" fill="#f3f9ff"/>
+  <path fill="#d2eaff" d="M270 158a52 52 0 0 0 94 43 54 54 0 0 1-94-43" opacity=".6"/>
+  <use href="#star" transform="translate(203 112) scale(.67)"/>
+  <use href="#star" transform="translate(466 73) scale(.48)"/>
+  <use href="#star" transform="translate(802 141) scale(.66)"/>
+  <use href="#star" transform="translate(424 198) scale(.42)"/>
+  <use href="#star" transform="translate(749 255) scale(.5)"/>
+  <path stroke="#bce2ff" stroke-width="2.5" stroke-linecap="round" d="M211 223h0m59-162h0m104 43h0m78 58h0m36 93h0m-101 20h0m-155-123h0M715 71h0m-18 134h0m-43-119h0m194 109h0m-65-84h0m-60 12h0m-209 23h0m77-62h0"/>
+  <path fill="#5381a8" d="M0 350 140 210 290 360 392 246 470 320 596 195 775 355 866 215 880 218V600H0Z"/>
+  <path fill="#afd2ec" d="m219 288 71 72 102-114-34 74 36-32-82 133ZM470 320l126-125-62 103 11-35-39 61 4-23ZM775 355l91-140-39 121-4-35-72 104Z"/>
+  <path fill="#345879" d="M0 430 206 236 373 417 493 284 555 362 718 197 880 367V601H0Z"/>
+  <path fill="#8bb4d7" d="M206 236 373 417 295 361 242 322 255 349ZM493 284 410 422 449 334ZM718 197 667 338 673 289 593 408 610 364 537 425Z"/>
+  <path fill="#22415e" d="M0 414 227 357 391 461 577 384 721 414 880 325V551H0Z"/>
+  <g fill="#18334f">
+    <use href="#grove" x="112" y="346"/><use href="#grove" x="245" y="387"/>
+    <use href="#grove" x="377" y="381"/><use href="#grove" x="465" y="345"/>
+    <use href="#grove" x="668" y="340"/><use href="#grove" x="784" y="302"/>
+  </g>
+  <path fill="#92bbd7" d="M0 448Q281 500 502 449T880 417V620H0Z"/>
+  <g fill="#0b2138">
+    <use href="#grove" transform="translate(78 275) scale(1.9)"/>
+    <use href="#grove" transform="translate(412 366) scale(1.2)"/>
+    <use href="#grove" transform="translate(728 245) scale(2.4)"/>
+  </g>
+  <g transform="translate(281 422)">
+    <path d="M77 1v-26h13V4" fill="#1e334a"/>
+    <path d="M78-27c-4-21 27-16 20-40s26-26 20-51c27 27-16 39-9 58s-19 22-24 33" fill="#c1d9ee" opacity=".28"/>
+    <path d="M4 28 39-7H91L121 27V72H4Z" fill="#142338"/>
+    <path d="M4 28 39-7 70 29V72H4Z" fill="#513b36"/>
+    <path d="M38-9H90L132 29H68Z" fill="#789fc2"/>
+    <path d="M-9 26 36-15H94L133 25 113 20 101 24 83 21 68 27 38-1-5 36Z" fill="#e1f0fc"/>
+    <circle cx="38" cy="47" r="72" fill="url(#glow)" opacity=".55"/>
+    <path d="M21 36h27v23H21zM86 37h15v17H86z" fill="#ffd47d"/>
+    <path d="M34 36v23M21 46h27m45-9v17" stroke="#874722" stroke-width="3"/>
+  </g>
+  <path fill="#daeefa" d="M0 491Q225 461 424 501T880 468V620H0Z"/>
+  <path fill="#88aeca" d="M0 525Q370 468 494 526L283 541Q342 551 446 562L0 601Z"/>
+  <path fill="#adcae0" d="M299 590Q664 451 880 492V620H0Z"/>
+  <path fill="#6d90ae" d="M0 566Q220 506 482 567T880 543V620H0Z"/>
+  <ellipse cx="611" cy="539" rx="155" ry="15" fill="#4a7196"/>
+  <g transform="translate(610 142)">
+    <path d="M-15 336h30v62h-30z" fill="#332734"/>
+    <use href="#bough" transform="translate(0 270) scale(1.44 1.30)"/>
+    <use href="#bough" transform="translate(0 210) scale(1.20 1.28)"/>
+    <use href="#bough" transform="translate(0 151) scale(0.98 1.22)"/>
+    <use href="#bough" transform="translate(0 98) scale(0.78 1.12)"/>
+    <use href="#bough" transform="translate(0 48) scale(0.58 1.02)"/>
+    <use href="#bough" transform="translate(0 0) scale(0.37 0.93)"/>
+    <path d="M-23 49Q0 76 23 63" fill="none" stroke="#dcaf5f" stroke-width="1.7"/>
+    <use href="#lamp" x="-23" y="49" color="#ffd180"/>
+    <use href="#lamp" x="23" y="63" color="#ff796a"/>
+    <path d="M-40 108Q0 133 40 94" fill="none" stroke="#dcaf5f" stroke-width="1.7"/>
+    <use href="#lamp" x="-40" y="108" color="#ffcd59"/>
+    <use href="#lamp" x="-13" y="118" color="#53edba"/>
+    <use href="#lamp" x="13" y="113" color="#ffd180"/>
+    <use href="#lamp" x="40" y="94" color="#ff796a"/>
+    <path d="M-58 147Q0 192 58 161" fill="none" stroke="#dcaf5f" stroke-width="1.7"/>
+    <use href="#lamp" x="-58" y="147" color="#ff796a"/>
+    <use href="#lamp" x="-29" y="165" color="#7fdcff"/>
+    <use href="#lamp" x="0" y="173" color="#ffcd59"/>
+    <use href="#lamp" x="29" y="172" color="#53edba"/>
+    <use href="#lamp" x="58" y="161" color="#ffd180"/>
+    <path d="M-75 217Q0 252 75 203" fill="none" stroke="#dcaf5f" stroke-width="1.7"/>
+    <use href="#lamp" x="-75" y="217" color="#53edba"/>
+    <use href="#lamp" x="-45" y="228" color="#ffd180"/>
+    <use href="#lamp" x="-15" y="232" color="#ff796a"/>
+    <use href="#lamp" x="15" y="229" color="#7fdcff"/>
+    <use href="#lamp" x="45" y="219" color="#ffcd59"/>
+    <use href="#lamp" x="75" y="203" color="#53edba"/>
+    <path d="M-97 261Q0 316 97 275" fill="none" stroke="#dcaf5f" stroke-width="1.7"/>
+    <use href="#lamp" x="-97" y="261" color="#7fdcff"/>
+    <use href="#lamp" x="-65" y="277" color="#ffcd59"/>
+    <use href="#lamp" x="-32" y="287" color="#53edba"/>
+    <use href="#lamp" x="0" y="292" color="#ffd180"/>
+    <use href="#lamp" x="32" y="292" color="#ff796a"/>
+    <use href="#lamp" x="65" y="286" color="#7fdcff"/>
+    <use href="#lamp" x="97" y="275" color="#ffcd59"/>
+    <path d="M-118 343Q0 394 118 329" fill="none" stroke="#dcaf5f" stroke-width="1.7"/>
+    <use href="#lamp" x="-118" y="343" color="#ffd180"/>
+    <use href="#lamp" x="-84" y="355" color="#ff796a"/>
+    <use href="#lamp" x="-51" y="363" color="#7fdcff"/>
+    <use href="#lamp" x="-17" y="365" color="#ffcd59"/>
+    <use href="#lamp" x="17" y="363" color="#53edba"/>
+    <use href="#lamp" x="51" y="357" color="#ffd180"/>
+    <use href="#lamp" x="84" y="345" color="#ff796a"/>
+    <use href="#lamp" x="118" y="329" color="#7fdcff"/>
+    <circle r="82" fill="url(#glow)"/>
+    <path d="M0-33 9-10 33-10 14 5 20 29 0 15-20 29-14 5-33-10-9-10Z" fill="#ffe5a0"/>
+    <path d="M0-33 0 0-33-10-9-10ZM0 0 33-10 14 5ZM0 0 20 29 0 15ZM0 0-14 5-20 29Z" fill="#ffc364"/>
+    <circle r="23" fill="url(#glow)"/>
+  </g>
+  <path fill="#1b3654" d="M0 549Q318 563 473 594Q701 565 880 524V620H0Z"/>
+  <g fill="#0c1d31">
+    <use href="#grove" transform="translate(-30 352) scale(2.3)"/>
+    <use href="#grove" transform="translate(738 387) scale(2)"/>
+  </g>
+  <path fill="#0d192a" d="M0 571Q435 629 880 549V620H0Z"/>
+</svg>

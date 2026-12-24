@@ -10,42 +10,71 @@ const app = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]+
 
 test("all installer links track the latest release, even without JavaScript", () => {
   const links = [...page.matchAll(/href="([^"]+\.exe)"/g)].map(match => match[1]);
-  assert.equal(links.length, 4);
+  assert.equal(links.length, 3);
   assert.equal(app.downloadUrl, "https://github.com/Pelotrio/RealmSuite-Releases/releases/latest/download/RealmSuite-Setup.exe");
   assert.ok(links.every(link => link === app.downloadUrl));
+  assert.equal(app.isAccessibleForFree, true);
 });
 
-test("every section and mod link has a unique target", () => {
+test("anchors and accessible labels have a unique target", () => {
   const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(ids.length, new Set(ids).size);
-  for (const [, target] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(target), target);
-  const mods = [...page.matchAll(/<article class="mod" id="([^"]+)"/g)];
-  assert.equal(mods.length, 8);
-  for (const [, mod] of mods) assert.ok(ids.includes("tab-" + mod), mod);
-});
-
-test("previews, search metadata and the sitemap use the same local screenshots", () => {
-  const shots = [...page.matchAll(/class="preview" href="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(shots.length, 9);
-  assert.equal(new URL(shots[0], app.url).href, app.image);
-  assert.ok(page.includes(`property="og:image" content="${app.image}"`));
-  assert.deepEqual(app.screenshot, shots.map(file => new URL(file, app.url).href));
-  const sitemap = read("sitemap.xml");
-  for (const url of app.screenshot) assert.ok(sitemap.includes(url), url);
-  for (const [, path] of page.matchAll(/\b(media\/[\w.-]+)/g)) assert.ok(existsSync(new URL(path, root)), path);
-});
-
-test("each preview opens its own full-size image and fits the 8:5 viewer", () => {
-  const figures = [...page.matchAll(/<figure>([\s\S]*?)<\/figure>/g)];
-  assert.equal(figures.length, 9);
-  const files = new Set();
-  for (const [, figure] of figures) {
-    const [, file] = figure.match(/class="preview" href="([^"]+)"/);
-    const [, src, width, height, alt] = figure.match(/<img src="([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]*)"/);
-    assert.equal(file, src);
-    assert.ok(alt.trim(), file);
-    assert.equal(width * 5, height * 8, file);
-    files.add(file);
+  for (const [, target] of page.matchAll(/(?:href="#|aria-labelledby="|aria-describedby=")([^"]+)"/g)) {
+    assert.ok(ids.includes(target), target);
   }
-  assert.equal(files.size, figures.length);
+  for (const id of ["main", "replays", "boost", "loadouts", "install", "faq"]) assert.ok(ids.includes(id));
+});
+
+test("the page and sitemap describe the same release and permanent images", () => {
+  const sitemap = read("sitemap.xml");
+  assert.equal(app.softwareVersion, "2.4.0");
+  assert.equal(app.dateModified, "2026-12-25");
+  assert.ok(page.includes(`datetime="${app.dateModified}"`));
+  assert.ok(page.includes(`property="og:image" content="${app.image}"`));
+  assert.ok(page.includes(`rel="canonical" href="${app.url}"`));
+  assert.ok(sitemap.includes(`<lastmod>${app.dateModified}</lastmod>`));
+  assert.ok(sitemap.includes(`<loc>${app.url}</loc>`));
+  const images = [...sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(match => match[1]);
+  assert.deepEqual(images.sort(), [...new Set([app.image, ...app.screenshot])].sort());
+  for (const url of app.screenshot) assert.ok(page.includes(url.slice(app.url.length)));
+  assert.ok(existsSync(new URL("googlef22d51ff48ab5d8d.html", root)));
+});
+
+test("the site uses local assets and has no release API dependency", () => {
+  const css = read("style.css");
+  for (const [, path] of (page + css).matchAll(/\b((?:media|fonts)\/[\w.-]+)/g)) {
+    assert.ok(existsSync(new URL(path, root)), path);
+  }
+  assert.doesNotMatch(page + css, /(?:src|poster)="https?:|url\(["']?https?:/);
+  assert.doesNotMatch(read("site.js") + read("season.js"), /\bfetch\(|XMLHttpRequest/);
+  assert.match(css, /prefers-reduced-motion: no-preference/);
+  assert.match(css, /:root:not\(\.winter\) \.holiday \{ display: none;/);
+  assert.ok(page.includes("40-50% more FPS"));
+  assert.doesNotMatch(page, /\b\d+\s+FPS\b/);
+});
+
+test("every preview has a full-size fallback, dimensions and a description", () => {
+  const shots = [...page.matchAll(/<a class="preview" href="([^"]+)">\s*<img ([^>]+)>/g)];
+  assert.equal(shots.length, (page.match(/class="preview"/g) || []).length);
+  assert.ok(shots.length >= 2);
+  for (const [, path, image] of shots) {
+    assert.ok(image.includes(`src="${path}"`));
+    assert.match(image, /width="\d+" height="\d+"/);
+    assert.match(image, /alt="[^"]+"/);
+  }
+});
+
+test("media slots are all marked in review and all filled for publication", () => {
+  const slots = [...page.matchAll(/class="placeholder" id="([^"]+)"/g)].map(match => match[1]);
+  if (slots.length && process.env.PUBLISH !== "1") {
+    assert.deepEqual(slots, ["clip", "killer", "trophy", "launcher"]);
+    assert.equal((page.match(/ placeholder\s*</g) || []).length, 4);
+    return;
+  }
+  assert.doesNotMatch(page, /placeholder/i);
+  assert.equal(app.image, app.url + "media/replay.jpg");
+  assert.match(page, /<video [^>]*controls playsinline preload="none" poster="media\/replay\.jpg" src="media\/replay\.mp4"/);
+  for (const file of ["killcam.webp", "play-of-the-game.webp", "christmas-launcher.png"]) {
+    assert.ok(page.includes(`src="media/${file}"`));
+  }
 });

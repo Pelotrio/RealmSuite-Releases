@@ -2,14 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://pelotrio.github.io/RealmSuite-Releases/</loc>
-    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/mod-board.webp</image:loc></image:image>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/hero.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/mod-forge.webp</image:loc></image:image>
-    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/mod-queue.webp</image:loc></image:image>
-    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/mod-crosshair.webp</image:loc></image:image>
-    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/mod-stats.webp</image:loc></image:image>
-    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/assets.webp</image:loc></image:image>
-    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/mod-boost.webp</image:loc></image:image>
-    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/mod-input.webp</image:loc></image:image>
+    <image:image><image:loc>https://pelotrio.github.io/RealmSuite-Releases/media/mod-board.webp</image:loc></image:image>
   </url>
 </urlset>
