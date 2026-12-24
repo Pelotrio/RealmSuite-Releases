@@ -13,11 +13,11 @@
   <meta property="og:url" content="https://pelotrio.github.io/RealmSuite-Releases/">
   <meta property="og:title" content="RealmSuite 2.4.0 — Performance and match replays for Paladins">
   <meta property="og:description" content="RealmSuite is a free Paladins launcher and in-game menu for Windows. Depending on your PC, you could get 40-50% more FPS. Replay matches and save builds.">
-  <meta property="og:image" content="https://pelotrio.github.io/RealmSuite-Releases/media/hero.jpg">
+  <meta property="og:image" content="https://pelotrio.github.io/RealmSuite-Releases/media/replay.jpg">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="2000">
-  <meta property="og:image:height" content="1250">
-  <meta property="og:image:alt" content="RealmSuite scoreboard with sample match data and fictional player names.">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Match replay with players, speed controls and kills marked on the timeline.">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -37,10 +37,13 @@
         "applicationSubCategory": "Game mod",
         "operatingSystem": "Windows",
         "downloadUrl": "https://github.com/Pelotrio/RealmSuite-Releases/releases/latest/download/RealmSuite-Setup.exe",
-        "image": "https://pelotrio.github.io/RealmSuite-Releases/media/hero.jpg",
+        "image": "https://pelotrio.github.io/RealmSuite-Releases/media/replay.jpg",
         "softwareVersion": "2.4.0",
         "dateModified": "2026-12-25",
         "screenshot": [
+          "https://pelotrio.github.io/RealmSuite-Releases/media/replay.jpg",
+          "https://pelotrio.github.io/RealmSuite-Releases/media/killcam.webp",
+          "https://pelotrio.github.io/RealmSuite-Releases/media/play-of-the-game.webp",
           "https://pelotrio.github.io/RealmSuite-Releases/media/mod-board.webp"
         ],
         "isAccessibleForFree": true,
@@ -105,10 +108,7 @@
             <p id="clip-description">In the lobby, open <kbd>F1</kbd> → <strong>Replays</strong>. Switch between first and third person or fly freely. Pause, change speed or click a kill on the timeline to see the lead-up. Press <kbd>O</kbd> for the match overview.</p>
           </div>
           <div class="visual" id="replay-media">
-            <div class="placeholder" id="clip">
-              <svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32"/><path d="M33 26v28l21-14z"/></svg>
-              Match replay · Video placeholder
-            </div>
+            <video width="1920" height="1080" controls playsinline preload="none" poster="media/replay.jpg" src="media/replay.mp4" aria-label="Match replay with camera and timeline controls" aria-describedby="clip-description"></video>
           </div>
         </article>
         <article class="scene" id="killcam">
@@ -117,10 +117,7 @@
             <p>The new kill cam replays the last few seconds from your killer’s view. Their HUD shows their health, abilities and ultimate charge. In replays and the kill cam, you see exactly where the player aimed each weapon shot.</p>
           </div>
           <div class="visual" id="killcam-media">
-            <div class="placeholder" id="killer">
-              <svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="27"/><circle cx="40" cy="40" r="3"/><path d="M40 1v25m0 28v25M1 40h25m28 0h25"/></svg>
-              Kill cam · Screenshot placeholder
-            </div>
+            <a class="preview" href="media/killcam.webp"><img src="media/killcam.webp" width="1920" height="1080" loading="lazy" alt="Kill cam from the killer’s view, with health, abilities and ultimate charge."></a>
           </div>
         </article>
         <article class="scene" id="highlight">
@@ -129,10 +126,7 @@
             <p>Watch the highlight after the match, before you return to the lobby. To see it again, select the trophy on a saved match.</p>
           </div>
           <div class="visual" id="highlight-media">
-            <div class="placeholder" id="trophy">
-              <svg aria-hidden="true" viewBox="0 0 80 80"><path d="M21 10h38v16c0 32-38 32-38 0ZM21 16H8q0 22 17 22m34-22h13q0 22-17 22M40 50v16m-17 5h34l-6-5H29z"/></svg>
-              Play of the Game · Screenshot placeholder
-            </div>
+            <a class="preview" href="media/play-of-the-game.webp"><img src="media/play-of-the-game.webp" width="1920" height="1080" loading="lazy" alt="Play of the Game showing the featured champion after the match."></a>
           </div>
         </article>
       </div>
@@ -225,7 +219,7 @@
 
     <section class="wrap holiday" id="christmas" aria-labelledby="christmas-title">
       <h2 id="christmas-title">The launcher and F1 menu have a Christmas look.</h2>
-      <div class="placeholder" id="launcher">Launcher · Screenshot placeholder</div>
+      <a class="preview" href="media/christmas-launcher.png"><img src="media/christmas-launcher.png" width="1240" height="780" loading="lazy" alt="The launcher’s Play page with the Christmas lights and snowy valley."></a>
       <a class="preview" href="media/christmas-menu.png">
         <img src="media/christmas-menu.png" width="980" height="820" alt="The F1 menu with lights, falling snow and a Christmas tree beside Boost settings." loading="lazy">
       </a>
