@@ -39,8 +39,8 @@ function open(date, search = "") {
 }
 
 test("the local clock switches the look at midnight even while the page stays open", () => {
-  const page = open(new Date(2026, 11, 24, 23, 59, 59));
-  for (const active of [false, true, true, true, false]) {
+  const page = open(new Date(2026, 11, 23, 23, 59, 59));
+  for (const active of [false, true, true, true, true, false]) {
     assert.equal(page.winter, active);
     assert.deepEqual(page.icons.map(icon => icon.href),
       active ? ["hat.svg", "hat.ico", "hat.png"] : ["crest.svg", "crest.ico", "crest.png"]);

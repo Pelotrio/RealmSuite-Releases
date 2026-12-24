@@ -13,7 +13,7 @@ function setSeason() {
     String(local.getMonth() + 1).padStart(2, "0"),
     String(local.getDate()).padStart(2, "0"),
   ].join("-");
-  const winter = day >= "2026-12-25" && day <= "2026-12-27";
+  const winter = day >= "2026-12-24" && day <= "2026-12-27";
   document.documentElement.classList.toggle("winter", winter);
   for (const { icon, normal } of tabIcons) {
     const href = winter ? icon.dataset.christmas : normal;

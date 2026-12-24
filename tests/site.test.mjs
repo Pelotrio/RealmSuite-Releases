@@ -32,7 +32,7 @@ test("the page and sitemap describe the same release and permanent images", () =
   assert.equal(site.url, "https://pelotrio.github.io/");
   assert.equal(app.url, site.url + "RealmSuite-Releases/");
   assert.equal(app.softwareVersion, "2.4.0");
-  assert.equal(app.dateModified, "2026-12-25");
+  assert.equal(app.dateModified, "2026-12-24");
   assert.doesNotMatch(page.split("<body")[1], /December|2026-12-/);
   assert.ok(page.includes(`property="og:image" content="${app.image}"`));
   assert.ok(page.includes(`rel="canonical" href="${app.url}"`));

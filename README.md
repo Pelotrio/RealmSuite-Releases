@@ -8,7 +8,7 @@ With Paladins closed, choose your mods in the launcher and press **Play**. Press
 
 ## Website
 
-GitHub Pages serves the files on `main` directly. Open `index.html` locally. The installer, instructions and previews need no release API. The Christmas look follows the visitor’s local date from 25 through 27 December 2026. Preview either look by adding `?date=2026-12-25` or `?date=2027-01-01` to the page address. Without JavaScript the normal page shows all replay views together.
+GitHub Pages serves the files on `main` directly. Open `index.html` locally. The installer, instructions and previews need no release API. The Christmas look follows the visitor’s local date from 24 through 27 December 2026. Preview either look by adding `?date=2026-12-25` or `?date=2027-01-01` to the page address. Without JavaScript the normal page shows all replay views together.
 
 Run `node --test tests/*.test.mjs` to check the static site, link previews, icon files and seasonal dates. The homepage at `https://pelotrio.github.io/` uses the normal `favicon.ico` and `favicon-96.png` year-round.
 
