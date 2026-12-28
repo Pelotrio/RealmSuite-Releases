@@ -2,7 +2,7 @@
 
 RealmSuite is a free launcher and in-game menu for Paladins on 64-bit Windows. Play with fewer stutters, replay matches from any angle and save builds from the scoreboard.
 
-[Download RealmSuite-Setup.exe](https://github.com/Pelotrio/RealmSuite-Releases/releases/latest/download/RealmSuite-Setup.exe) · [Website](https://pelotrio.github.io/RealmSuite-Releases/) · [Release notes](https://github.com/Pelotrio/RealmSuite-Releases/releases) · [Discord](https://discord.gg/JsAjQS6cW)
+[Download RealmSuite-Setup.exe](https://github.com/Pelotrio/RealmSuite-Releases/releases/latest/download/RealmSuite-Setup.exe) · [Website](https://pelotrio.github.io/RealmSuite-Releases/) · [Release notes](https://github.com/Pelotrio/RealmSuite-Releases/releases) · [Discord](https://discord.gg/RnS6Q5MXXh)
 
 With Paladins closed, choose your mods in the launcher and press **Play**. Press **F1** in game. RealmSuite is independent of Hi-Rez Studios. Use it at your own risk.
 
